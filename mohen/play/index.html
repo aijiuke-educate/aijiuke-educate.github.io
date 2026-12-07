@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<script data-goatcounter="https://aijiuke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -718,6 +719,7 @@ let STONE = px2(640, 610);
 let S = null, TOKEN = '', LOCALKEY = '', PENDING = [], dirty = false, flushT = 0, CTX = '';
 const GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const run = (fn, ...args) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
+function gcEvent(n){ try { if (!GAS && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: n, title: n, event: true}); } catch (e) {} return true; }
 function newState(cls, seat, name, gender){ return {cls, seat, name, gender, hearts:5, max:5, ink:0, spirits:0, lost:[], items:{lantern:1, cake:0}, flags:{}, assigned:{}, pos:px2(760, 370), monsterHp:3, shield:5}; }
 function save(){
  if (!S) return; S.pos = {x:P.x, y:P.y}; dirty = true;
@@ -1296,7 +1298,7 @@ function doQianmian(){
  say([['千面', '笑臉、哭臉、討好的臉……你喜歡哪一張？我可以為你戴上任何一張。'], ['千面', '朋友嘛，說好聽的話就夠了，何必說真話呢？'], ['墨墨', '牠身邊有五張面具！答對一題打碎一張，答錯就會再長出一張。不能用提示燈籠喔！']], () => {
   let pool = shuffle(bossPool());
   const next = () => {
-   if (S.shield2 <= 0) { S.flags.boss2 = true; S.ink += 10; save(); return say([
+   if (S.shield2 <= 0) { S.flags.boss2 = gcEvent('mohen-boss2'); S.ink += 10; save(); return say([
     ['千面', '……面具……全碎了……'],
     ['旁白', '最後一張笑臉面具裂開，掉在地上。面具底下，是一張蒼老又疲憊的臉。'],
     ['旁白', '石階下傳來急促的腳步聲。文淵先生一路爬上了山頂。'],
@@ -1432,7 +1434,7 @@ function doSucheng(){
  say([['速成仙', '來來來！看看這本《速成秘笈》──不必苦練，翻開就是大師！'], ['速成仙', '看到我身邊這座墨梯了嗎？只要一步，就能登天！'], ['墨墨', '那座墨梯有五階！答對一題就斷一階，答錯它會再長回來。不能用提示燈籠喔！']], () => {
   let pool = shuffle(bossPool());
   const next = () => {
-   if (S.shield3 <= 0) { S.flags.boss3 = true; S.ink += 10; save(); return say([
+   if (S.shield3 <= 0) { S.flags.boss3 = gcEvent('mohen-boss3'); S.ink += 10; save(); return say([
     ['旁白', '墨梯的最後一階斷了。速成仙從半空中跌了下來，《速成秘笈》摔落在地，書頁一翻──裡面一個字都沒有。'],
     ['速成仙', '空……空的？原來……根本就沒有捷徑……'],
     ['速成仙', '我、我只是……不想再被人比下去……'],
@@ -1527,7 +1529,7 @@ function doShuangxin(){
  say([['霜心妖', '把心凍起來吧──不耐煩、不關心，就永遠不會痛。'], ['霜心妖', '你看，這顆心多安靜。'], ['墨墨', '她胸口那顆心被五層墨冰包住了！答對一題融化一層，答錯會再凍回去。不能用提示燈籠喔！']], () => {
   let pool = shuffle(bossPool());
   const next = () => {
-   if (S.shield4 <= 0) { S.flags.boss4 = true; S.ink += 10; save(); return say([
+   if (S.shield4 <= 0) { S.flags.boss4 = gcEvent('mohen-boss4'); S.ink += 10; save(); return say([
     ['旁白', '最後一層墨冰融化了。霜心妖胸口的那顆心，透出暖暖的光。'],
     ['霜心妖', '……好暖。原來被人在乎，是這種感覺。'],
     ['霜心妖', '那個紫袍人說，只要我讓整座小鎮都變得冷漠，墨蝕城主就會給我一顆永遠不會痛的心……'],
@@ -1616,7 +1618,7 @@ function doHanba(){
  say([['旱魃', '把水藏在葫蘆裡，大家就都不用辛苦了。'], ['旱魃', '反正一個人的力量那麼小，一滴水又能怎樣？'], ['墨墨', '她的葫蘆外面有五層熱沙！答對一題吹散一層，答錯會再捲回來。不能用提示燈籠喔！']], () => {
   let pool = shuffle(bossPool());
   const next = () => {
-   if (S.shield5 <= 0) { S.flags.boss5 = true; S.ink += 10; save(); return say([
+   if (S.shield5 <= 0) { S.flags.boss5 = gcEvent('mohen-boss5'); S.ink += 10; save(); return say([
     ['旁白', '最後一層熱沙散開，葫蘆「啪」的一聲裂開了。'],
     ['旁白', '藏在裡面的水嘩啦啦湧出來，衝開了泉眼的墨塊。'],
     ['旱魃', '……好涼。原來水，是要流動才會這麼清澈的。'],
@@ -1850,7 +1852,7 @@ function doBoss(){
  say([['墨影', '讀錯吧，讀錯就輕鬆了……反正沒有人會發現。'], ['墨墨', '牠有五層墨盾！答對一題打破一層，答錯就會長回來一層。不能用提示燈籠喔！']], () => {
   let pool = shuffle(bossPool());
   const next = () => {
-   if (S.shield <= 0) { S.flags.boss = true; S.ink += 10; save(); return say([['墨影', '……原來，讀懂比讀錯……還要輕鬆……'], ['旁白', '墨影化成光點散去。黑雨停了，起筆村的天空亮了起來！'], ['墨墨', `${S.name}，我們打倒第一個墨影了！`]], ending); }
+   if (S.shield <= 0) { S.flags.boss = gcEvent('mohen-boss1'); S.ink += 10; save(); return say([['墨影', '……原來，讀懂比讀錯……還要輕鬆……'], ['旁白', '墨影化成光點散去。黑雨停了，起筆村的天空亮了起來！'], ['墨墨', `${S.name}，我們打倒第一個墨影了！`]], ending); }
    if (!pool.length) pool = shuffle(bossPool());
    ask(Q(pool.shift()), {boss:true, ctx:'墨影', title:'墨影', win:() => { S.shield--; save(); next(); }, lose:() => { S.shield = Math.min(5, S.shield + 1); save(); nudge(-.9, 0) || nudge(0, .9); }});
   };
@@ -2078,7 +2080,7 @@ function openMenu(){
  $('eat').onclick = () => { S.items.cake--; S.hearts = Math.min(S.max, S.hearts + 2); save(); updateHud(); closeModal(); toast('心燈回復了'); };
  $('mClose').onclick = closeModal;
  $('mRank').onclick = () => showRank('learn');
- if ($('mJump')) $('mJump').onclick = () => { closeModal(); S.flags.met = true; S.flags.boss = true; gateCool = 99; playChapter(2, () => travel('shuyuan', 775, 960, 'up')); };
+ if ($('mJump')) $('mJump').onclick = () => { closeModal(); S.flags.met = true; S.flags.boss = gcEvent('mohen-boss1'); gateCool = 99; playChapter(2, () => travel('shuyuan', 775, 960, 'up')); };
  if ($('mJump6')) $('mJump6').onclick = () => { closeModal(); Object.assign(S.flags, {met:true, boss:true, sy_met:true, boss2:true, gs_met:true, boss3:true, xd_met:true, boss4:true, hq_met:true, boss5:true}); gateCool = 99; playChapter(6, () => travel('moshi', 310, 520, 'right')); };
  if ($('mJump5')) $('mJump5').onclick = () => { closeModal(); Object.assign(S.flags, {met:true, boss:true, sy_met:true, boss2:true, gs_met:true, boss3:true, xd_met:true, boss4:true}); gateCool = 99; playChapter(5, () => travel('huoquan', 1500, 435, 'left')); };
  if ($('mJump4')) $('mJump4').onclick = () => { closeModal(); Object.assign(S.flags, {met:true, boss:true, sy_met:true, boss2:true, gs_met:true, boss3:true}); gateCool = 99; playChapter(4, () => travel('xuedeng', 768, 985, 'up')); };
@@ -2979,7 +2981,7 @@ function finalStroke(){
   const x = cx + (px - .5) * R * 2, y = cy + (py - .5) * R * 2;
   if (Math.hypot(e.clientX - x, e.clientY - y) > R * .45) { $('stTip').textContent = '點發光的那一筆！'; return; }
   got++;
-  if (got >= pts.length) { done = true; $('stTip').textContent = '你寫下了最後一筆──「心」。'; $('stTip').style.color = '#5a3208'; $('stTip').style.textShadow = 'none'; setTimeout(() => { el.classList.remove('show'); S.flags.boss6 = true; S.ink += 20; save(); playEnding(false); }, 2600); }
+  if (got >= pts.length) { done = true; $('stTip').textContent = '你寫下了最後一筆──「心」。'; $('stTip').style.color = '#5a3208'; $('stTip').style.textShadow = 'none'; setTimeout(() => { el.classList.remove('show'); S.flags.boss6 = gcEvent('mohen-boss6'); S.ink += 20; save(); playEnding(false); }, 2600); }
   else $('stTip').textContent = `很好！還有 ${pts.length - got} 筆。`;
  };
 }
@@ -2994,7 +2996,7 @@ function playEnding(replay){
   ...chap.map(([no, place, img]) => { const l = altLesson(place); return {cam:[768, 512, 1.0], img, old:1, ink:0, who:'墨墨', face:'momo_face', text:`${no}　${place}〈${l}〉──${END_QUOTE[l] || '我們一起讀懂了這一課。'}`}; }),
   {cam:[790, 480, 1.0], img:'map_moshi_clean', old:0, ink:0, who:'墨墨', face:'momo_face', text:`終章　墨香城──${S.name}，謝謝你讀完了這一整本《墨痕傳說》！`}
  ];
- playCut({who:'墨香先生', face:'moxiang_face', flag:'endcut', label:'── 回憶 ──', shots}, () => { if (!S.clearedAt) { S.clearedAt = new Date().toLocaleDateString('zh-TW'); save(); } certificate(); }, false);
+ playCut({who:'墨香先生', face:'moxiang_face', flag:'endcut', label:'── 回憶 ──', shots}, () => { if (!S.clearedAt) { gcEvent('mohen-clear'); S.clearedAt = new Date().toLocaleDateString('zh-TW'); save(); } certificate(); }, false);
 }
 function certificate(){
  const qs = S.qstat || {}, ids = Object.keys(qs).filter(q => Q(q));
@@ -3233,6 +3235,7 @@ function renderGuest(){
   const nick = $('tNick').value.trim().slice(0, 8); pickCls = '訪客';
   API.login('訪客', 'guest', '').then(r => {
    if (nick) r.name = nick;
+   gcEvent(r.save ? 'mohen-continue' : 'mohen-start');
    if (r.save) startGame(r.save, r, false, 'guest'); else renderChoose(Object.assign(r, {name: nick || '拾字者'}), 'guest');
   });
  };
